@@ -49,10 +49,10 @@ And then activate the environemnt by typing
 conda activate deepbsde_env
 ```
 
-**(3)** With your environment activated, go to the UniversalFraudDetection directory in your computer 
+**(3)** With your environment activated, go to the DeepBSDE directory in your computer 
 
 ```
-cd C:\Users\...\UniversalFraudDetection
+cd C:\Users\...\DeepBSDE
 ```
 and install the required packages by typing in the command prompt
 
