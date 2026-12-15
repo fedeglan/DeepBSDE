@@ -38,7 +38,7 @@ Training budget everywhere: 2,000 Adam steps, batch 256, 20 time steps, Y0 estim
 
 ![Benchmark](benchmarks/results.png)
 
-Reading it: on the max-call, the Deep BSDE price is within 0.2% of the Monte Carlo reference for every seed and dimension tested (the worst single run is 0.23% at d=10, and the MC 95% half-width is roughly 0.04-0.06% of the price), while training time grows about linearly with d (50 s at d=10, 155 s at d=100). The nonlinear differential-rates problem matches the 1-d finite-difference PDE solution within 0.5% (worst seed). At d=100 the nonlinear problem has no cheap independent reference here, so that row is a consistency result only (the three seeds agree to within 0.15%), not a validated one; I have deliberately not quoted a literature value without checking the source.
+Reading it: on the max-call, the Deep BSDE price is within 0.25% of the Monte Carlo reference for every seed and dimension tested (worst single run 0.23% at d=10; the MC 95% half-width is 0.03-0.06% of the price), while training time grows about linearly with d (50 s at d=10, 155 s at d=100). The nonlinear differential-rates problem matches the 1-d finite-difference PDE solution within 0.5% (worst seed). At d=100 the nonlinear problem has no cheap independent reference here, so that row is a consistency result only (the three seeds agree to within 0.15%), not a validated one; I have deliberately not quoted a literature value without checking the source.
 
 ## Reproduce
 
