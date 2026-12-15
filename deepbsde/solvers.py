@@ -8,10 +8,12 @@ class ForwardSolver:
     """Trains a ForwardMethod on freshly simulated paths each step (Adam, piecewise-constant lr)."""
 
     def __init__(self, bsde, n_units, epochs=2000, batch_size=256, lr=3e-2, lr_decay=(0.5, 0.8),
-                 y0_range=(0.0, 20.0), seed=0):
+                 y0_range=(0.0, 20.0), seed=0, y0_lr_mult=10.0):
         self.bsde, self.epochs, self.batch_size = bsde, epochs, batch_size
         self.model = ForwardMethod(bsde, n_units, y0_range, seed=seed)
-        self.opt = torch.optim.Adam(self.model.parameters(), lr=lr)
+        others = [p for n, p in self.model.named_parameters() if n != 'y0']
+        self.opt = torch.optim.Adam([{'params': others, 'lr': lr},
+                                     {'params': [self.model.y0], 'lr': lr * y0_lr_mult}])
         # drop lr by 10x at the given fractions of training
         self.sched = torch.optim.lr_scheduler.MultiStepLR(
             self.opt, [int(f * epochs) for f in lr_decay], gamma=0.1)

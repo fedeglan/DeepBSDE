@@ -7,7 +7,7 @@ from deepbsde import MaxCall, DifferentialRates, ForwardSolver, reference
 
 p = argparse.ArgumentParser()
 p.add_argument('--epochs', type=int, default=2000)
-p.add_argument('--seeds', type=int, nargs='+', default=[0, 1])
+p.add_argument('--seeds', type=int, nargs='+', default=[0, 1, 2])
 p.add_argument('--dims', type=int, nargs='+', default=[10, 50, 100])
 p.add_argument('--mc-paths', type=int, default=2_000_000)
 p.add_argument('--out', default=os.path.join(os.path.dirname(__file__), 'results.json'))
@@ -17,7 +17,7 @@ torch.set_num_threads(1)   # fastest on CPU for these small matmuls (measured)
 N, T, R, SIG, X0, K, RHO = 20, 1.0, 0.05, 0.2, 100.0, 100.0, 0.0
 meta = dict(machine=platform.platform(), cpu=platform.processor() or platform.machine(),
             torch=torch.__version__, numpy=np.__version__, threads=1, epochs=a.epochs,
-            batch_size=256, time_steps=N, hidden='d+10 x2', lr='3e-2, x0.1 at 50% and 80%',
+            batch_size=256, time_steps=N, hidden='d+10 x2', lr='3e-2 (Y0: x10), x0.1 at 50% and 80%',
             seeds=a.seeds, mc_paths=a.mc_paths, mc_seed=123)
 res = {'meta': meta, 'maxcall': [], 'nonlinear': []}
 time_grid = np.linspace(0, T, N + 1)
