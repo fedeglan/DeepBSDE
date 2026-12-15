@@ -7,7 +7,7 @@ from .propagation_methods import ForwardMethod
 class ForwardSolver:
     """Trains a ForwardMethod on freshly simulated paths each step (Adam, piecewise-constant lr)."""
 
-    def __init__(self, bsde, n_units, epochs=2000, batch_size=256, lr=1e-2, lr_decay=(0.5, 0.8),
+    def __init__(self, bsde, n_units, epochs=2000, batch_size=256, lr=3e-2, lr_decay=(0.5, 0.8),
                  y0_range=(0.0, 20.0), seed=0):
         self.bsde, self.epochs, self.batch_size = bsde, epochs, batch_size
         self.model = ForwardMethod(bsde, n_units, y0_range, seed=seed)

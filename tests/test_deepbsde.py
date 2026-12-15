@@ -20,7 +20,7 @@ def test_bs_matches_closed_form_d1():
     eq = MaxCall(dims=1, time=T, x0=100.0, mu=0.05, sigma=0.2, risk_free_rate=0.05,
                  strike_price=100.0, seed=1)
     ex = reference.bs_call(100.0, 100.0, 0.05, 0.2, 1.0)  # 10.4506
-    s = ForwardSolver(eq, [1, 11, 11, 1], epochs=1500, batch_size=256, lr=1e-2, y0_range=(5, 15), seed=1)
+    s = ForwardSolver(eq, [1, 11, 11, 1], epochs=1500, batch_size=256, lr=3e-2, y0_range=(5, 15), seed=1)
     y0 = s.solve()['y0']
     assert abs(y0 - ex) / ex < 0.03, (y0, ex)
 
