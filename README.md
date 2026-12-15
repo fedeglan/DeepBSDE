@@ -1,6 +1,6 @@
 # DeepBSDE
 
-**Author:** Federico M. Glancszpigel. Originally developed in 2022 as my undergraduate thesis at Universidad de San Andrés, supervised by Pablo Macri, in collaboration with MRM Analytics.
+**Author:** Federico M. Glancszpigel. Originally developed in 2022 as my undergraduate thesis at Universidad de San Andrés, supervised by Pablo Macri.
 
 Neural-network solver for high-dimensional pricing PDEs written as backward stochastic differential equations (BSDEs). Originally the code behind my undergraduate thesis (UdeSA, Magna Cum Laude), which was published at MACI. This branch ports the forward Deep BSDE solver to PyTorch so it runs on a current Python stack, and adds a reproducible benchmark against Monte Carlo and finite-difference references.
 
