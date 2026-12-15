@@ -4,7 +4,7 @@
 
 Neural-network solver for high-dimensional pricing PDEs written as backward stochastic differential equations (BSDEs). Originally the code behind my undergraduate thesis (UdeSA, Magna Cum Laude), which was published at MACI. This branch ports the forward Deep BSDE solver to PyTorch so it runs on a current Python stack, and adds a reproducible benchmark against Monte Carlo and finite-difference references.
 
-> Thesis / MACI reference: TODO (title, volume and pages are not in this repository; add the exact citation here).
+> Reference: F. M. Glancszpigel, *Deep-Learning vs. Monte Carlo Methods in High-Dimensional Derivative Pricing*, MACI VIII Congress of Applied Mathematics, Vol. 8 (2021), p. 467. [Proceedings (PDF)](https://asamaci.org.ar/wp-content/uploads/2021/07/MACI-Vol-8-2021.pdf).
 
 ## Formulation in brief
 
